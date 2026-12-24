@@ -11,6 +11,10 @@ class ASCIIChristmasBackground extends ASCIIBackgroundBase {
         this.gifts = [];
         this.hillOffsets = [];
 
+        this.hasPlayedGiftAudio = false;
+        this.giftAudio = new Audio("images/santa-claus-flies-on-a-sleigh-through-the-sky.ogg");
+        this.giftAudio.volume = 1.0;
+
         // Interactive cursor tracking (same as cloudy_background.js)
         this.mousePos = { col: -100, row: -100 };
         this.lastMousePos = { col: -100, row: -100 };
@@ -137,6 +141,11 @@ class ASCIIChristmasBackground extends ASCIIBackgroundBase {
 
     handleSleighClick(clickCol, clickRow) {
         this.triggerHapticRumble("drop");
+
+        if (!this.hasPlayedGiftAudio && this.giftAudio) {
+            this.hasPlayedGiftAudio = true;
+            this.giftAudio.play().catch(() => {});
+        }
 
         const giftThemes = [
             { box: "#FF5252", ribbon: "#FFD740" },
@@ -529,6 +538,10 @@ class ASCIIChristmasBackground extends ASCIIBackgroundBase {
     }
 
     destroy() {
+        if (this.giftAudio) {
+            this.giftAudio.pause();
+            this.giftAudio.currentTime = 0;
+        }
         window.removeEventListener("mousemove", this.onPointerMove);
         window.removeEventListener("touchmove", this.onPointerMove);
         window.removeEventListener("mousedown", this.onPointerDown);
