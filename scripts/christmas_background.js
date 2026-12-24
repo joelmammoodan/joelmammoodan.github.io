@@ -12,7 +12,11 @@ class ASCIIChristmasBackground extends ASCIIBackgroundBase {
         this.hillOffsets = [];
 
         this.hasPlayedGiftAudio = false;
-        this.giftAudio = new Audio("images/santa-claus-flies-on-a-sleigh-through-the-sky.ogg");
+        this.giftAudio = new Audio();
+        const supportsOggOpus = this.giftAudio.canPlayType('audio/ogg; codecs="opus"');
+        this.giftAudio.src = supportsOggOpus
+            ? "images/santa-claus-flies-on-a-sleigh-through-the-sky.ogg"
+            : "images/santa-claus-flies-on-a-sleigh-through-the-sky.mp3";
         this.giftAudio.volume = 1.0;
 
         // Interactive cursor tracking (same as cloudy_background.js)
