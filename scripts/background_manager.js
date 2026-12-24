@@ -141,10 +141,21 @@ class BackgroundManager {
             return;
         }
 
+        // Seasonal override: show Christmas theme until Jan 1st, 2027
+        if (new Date() < new Date("2027-01-01T00:00:00")) {
+            this.setTheme("christmas");
+            if (this.activeInstance && typeof this.activeInstance.setWeather === "function") {
+                this.activeInstance.setWeather(condition, weatherData);
+            }
+            return;
+        }
+
         const cond = (condition || "").toLowerCase();
 
         if (cond.includes("rain") || cond.includes("shower") || cond.includes("drizzle") || cond.includes("thunder") || cond.includes("storm")) {
             this.setTheme("rain");
+        } else if (cond.includes("snow") || cond.includes("blizzard") || cond.includes("sleet") || cond.includes("christmas")) {
+            this.setTheme("christmas");
         } else if (cond.includes("cloud") || cond.includes("overcast") || cond.includes("fog") || cond.includes("mist") || cond.includes("haze")) {
             this.setTheme("cloudy");
         } else {
@@ -180,6 +191,8 @@ class BackgroundManager {
             this.activeInstance = new window.ASCIICloudyBackground(opts);
         } else if (themeName === "sunny") {
             this.activeInstance = new window.ASCIISunnyBackground(opts);
+        } else if (themeName === "christmas") {
+            this.activeInstance = new window.ASCIIChristmasBackground(opts);
         }
 
         if (this.activeInstance) {

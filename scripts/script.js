@@ -1332,6 +1332,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         function renderName(langObj) {
+            heroNameEl.classList.remove('lang-ml', 'lang-ta', 'lang-ru', 'lang-hi', 'lang-ar', 'lang-en');
+            if (langObj && langObj.id) {
+                heroNameEl.classList.add(`lang-${langObj.id}`);
+            }
             if (typeof langObj === 'string') {
                 heroNameEl.textContent = langObj;
                 return;
@@ -1341,6 +1345,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function transitionToLanguage(langObj) {
             if (nameAnimFrame) cancelAnimationFrame(nameAnimFrame);
+
+            heroNameEl.classList.remove('lang-ml', 'lang-ta', 'lang-ru', 'lang-hi', 'lang-ar', 'lang-en');
+            if (langObj && langObj.id) {
+                heroNameEl.classList.add(`lang-${langObj.id}`);
+            }
 
             const targetText = getTargetText(langObj);
             heroNameEl.textContent = targetText;
@@ -1602,7 +1611,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let leaveTimeout = null;
 
-        heroNameEl.addEventListener('mouseenter', () => {
+        const heroNameContainer = document.getElementById('hero-name-container') || heroNameEl;
+
+        heroNameContainer.addEventListener('mouseenter', () => {
             if (leaveTimeout) {
                 clearTimeout(leaveTimeout);
                 leaveTimeout = null;
@@ -1621,7 +1632,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 1500);
         });
 
-        heroNameEl.addEventListener('mouseleave', () => {
+        heroNameContainer.addEventListener('mouseleave', () => {
             leaveTimeout = setTimeout(() => {
                 isNameHovered = false;
                 if (translationInterval) clearInterval(translationInterval);
@@ -1636,11 +1647,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     heroNameEl.style.fontSize = "";
                     renderName(currentActiveObj);
                 }
-            }, 80);
+            }, 200);
         });
 
         // Click to Lock & Glitch the whole page into that language
-        heroNameEl.addEventListener('click', (e) => {
+        heroNameContainer.addEventListener('click', (e) => {
             e.preventDefault();
             const selectedLang = nameTranslations[currentLangIdx];
             if (!selectedLang) return;
