@@ -147,8 +147,9 @@ class ASCIIChristmasBackground extends ASCIIBackgroundBase {
         this.triggerHapticRumble("drop");
 
         if (!this.hasPlayedGiftAudio && this.giftAudio) {
-            this.hasPlayedGiftAudio = true;
-            this.giftAudio.play().catch(() => {});
+            this.giftAudio.play().then(() => {
+                this.hasPlayedGiftAudio = true;
+            }).catch(() => {});
         }
 
         const giftThemes = [
